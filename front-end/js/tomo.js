@@ -10,11 +10,17 @@ const raiz = document.querySelector('#root');
 const sobreposicao = document.querySelector('#sobreposicao');
 const dados = dadosTomo;
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
+const tamanhosFonte = ['padrao', 'grande', 'extra-grande'];
+const tamanhoFonteSalvo = localStorage.getItem('tomo_tamanho_fonte');
+const EMAIL_CONTATO = 'joaotse@gmail.com';
 const estado = {
   usuario: null,
   tela: 'inicio',
   cadastro: false,
   tema: localStorage.getItem('tomo_tema') || 'claro',
+  tamanhoFonte: tamanhosFonte.includes(tamanhoFonteSalvo) ? tamanhoFonteSalvo : 'padrao',
+  indiceCarrossel: 0,
+  abaPesquisa: 'livros',
   fotoPerfilUpload: null,
   fotoPerfilLendo: false,
   fotoPerfilRemovida: false,
@@ -58,6 +64,10 @@ function informar(texto) {
   if (alvo) { alvo.textContent = texto; alvo.hidden = false; }
 }
 
+function aplicarTamanhoFonte() {
+  document.documentElement.dataset.tamanhoFonte = estado.tamanhoFonte;
+}
+
 function atualizarPreviaFoto(src = '') {
   const previa = sobreposicao.querySelector('.profile-photo-preview');
   if (!previa) return;
@@ -88,11 +98,12 @@ function estrutura(conteudo) {
   const mostrarAdmin = estado.usuario?.papel === 'admin' && ['perfil', 'admin'].includes(estado.tela);
   const classeLeitor = estado.tela === 'leitor' ? 'reader-view' : '';
   return `<div class="app-container ${classeLeitor}">
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
     <header class="top-header">
       ${botao('tela', marca(), 'inicio', 'tomo-home-link')}
       <div class="header-navigation-group">
         <nav class="desktop-navigation" aria-label="Atalhos principais">
-          ${botao('tela', 'Início', 'inicio', '')}${botao('tela', 'Explorar', 'biblioteca', '')}${botao('estante', 'Minha estante', '', '')}
+          ${botao('tela', 'Início', 'inicio', '')}${botao('tela', 'Explorar', 'biblioteca', '')}${botao('estante', 'Minha estante', '', '')}${botao('tela', 'Acessibilidade', 'acessibilidade', '')}
         </nav>
       </div>
       <div class="tomo-header-actions">
@@ -110,7 +121,14 @@ function estrutura(conteudo) {
         </div>
       </div>
     </header>
-    <main class="main-view">${conteudo}<p role="status" data-mensagem hidden></p></main>
+    <main id="conteudo-principal" class="main-view" tabindex="-1">${conteudo}<p role="status" data-mensagem hidden></p></main>
+    <footer class="tomo-footer">
+      <span>Um lugar para escrever, ler e compartilhar.</span>
+      <nav aria-label="Links do rodapé">
+        ${botao('tela', 'Contato', 'contato', 'footer-link')}
+        ${botao('tela', 'Acessibilidade', 'acessibilidade', 'footer-link')}
+      </nav>
+    </footer>
     <nav class="bottom-nav" aria-label="Navegação principal">
       <div class="nav-inner">
         <svg class="nav-wave" viewBox="0 0 500 64" preserveAspectRatio="none" aria-hidden="true">
@@ -159,9 +177,18 @@ async function pesquisa(termo='') {
       ${recentes.map(item => botao('buscar', `${icone('pesquisa')}<span>${seguro(item.termo)}</span>`, item.termo, 'search-history-item')).join('')}
     </div>
   </section>` : '';
+  const aba = estado.abaPesquisa === 'autores' ? 'autores' : 'livros';
   const resultados = termo ? `<section class="search-results">
-    <div><h2>Livros</h2>${grade(r.livros)}</div>
-    <div><h2>Autores</h2><div class="tomo-acoes">${r.perfis.map(item => botao('autor', '@' + seguro(item.nome_usuario), item.id)).join('') || vazio('Nenhum autor encontrado.')}</div></div>
+    <div class="search-tabs" role="tablist" aria-label="Tipo de resultado">
+      <button type="button" id="aba-livros" role="tab" aria-controls="painel-livros" aria-selected="${aba === 'livros'}" tabindex="${aba === 'livros' ? '0' : '-1'}" data-acao="aba-pesquisa" data-id="livros">Livros (${r.livros.length})</button>
+      <button type="button" id="aba-autores" role="tab" aria-controls="painel-autores" aria-selected="${aba === 'autores'}" tabindex="${aba === 'autores' ? '0' : '-1'}" data-acao="aba-pesquisa" data-id="autores">Autores (${r.perfis.length})</button>
+    </div>
+    <div class="search-tabpanel" id="painel-livros" role="tabpanel" aria-labelledby="aba-livros" tabindex="0"${aba === 'livros' ? '' : ' hidden'}>
+      <h2>Livros</h2>${grade(r.livros)}
+    </div>
+    <div class="search-tabpanel" id="painel-autores" role="tabpanel" aria-labelledby="aba-autores" tabindex="0"${aba === 'autores' ? '' : ' hidden'}>
+      <h2>Autores</h2><div class="tomo-acoes">${r.perfis.map(item => botao('autor', '@' + seguro(item.nome_usuario), item.id)).join('') || vazio('Nenhum autor encontrado.')}</div>
+    </div>
   </section>` : '';
   return `<section class="search-page">
     <h1 class="section-title">Pesquisa</h1>
@@ -172,6 +199,59 @@ async function pesquisa(termo='') {
       <button type="submit" class="btn-primary search-submit">Buscar</button>
     </form>
     ${historico}${resultados}
+  </section>`;
+}
+
+function acessibilidade() {
+  const rotulos = { padrao: 'Padrão', grande: 'Grande', 'extra-grande': 'Extra grande' };
+  return `<section class="accessibility-page">
+    <header class="accessibility-heading">
+      <p class="reading-eyebrow">Preferências de leitura</p>
+      <h1 class="section-title">Acessibilidade</h1>
+      <p>Adapte o tamanho do texto e o tema para ler com mais conforto. A escolha do tamanho fica salva neste navegador.</p>
+    </header>
+    <section class="accessibility-card" aria-labelledby="font-size-title">
+      <h2 id="font-size-title">Tamanho do texto</h2>
+      <p>O ajuste aumenta o texto da interface sem alterar o conteúdo dos livros.</p>
+      <div class="accessibility-size-options" role="group" aria-label="Escolher tamanho do texto">
+        ${tamanhosFonte.map(tamanho => `<button type="button" class="btn-secondary" data-acao="tamanho-fonte" data-id="${tamanho}" aria-pressed="${estado.tamanhoFonte === tamanho}">${rotulos[tamanho]}</button>`).join('')}
+      </div>
+      <p class="accessibility-status" id="accessibility-font-status" role="status">Tamanho atual: ${rotulos[estado.tamanhoFonte]}.</p>
+    </section>
+    <section class="accessibility-card" aria-labelledby="theme-title">
+      <h2 id="theme-title">Tema e leitura</h2>
+      <p>Alterne entre os temas claro e escuro pelo controle no cabeçalho.</p>
+      ${botaoTema('btn-secondary accessibility-theme-toggle')}
+      <ul class="accessibility-practices">
+        <li>Use Tab e Shift+Tab para percorrer os controles; o foco é destacado na tela.</li>
+        <li>Na pesquisa, use as setas do teclado para alternar entre as abas de livros e autores.</li>
+        <li>O carrossel da página inicial é manual e pode ser controlado por botões, sem avanço automático.</li>
+      </ul>
+    </section>
+  </section>`;
+}
+
+function contato(emDialogo=false) {
+  return `<section class="contact-page">
+    ${emDialogo ? botao('fechar-dialogo', 'Fechar', '', 'btn-secondary contact-close') : ''}
+    <header class="contact-heading">
+      <p class="reading-eyebrow">Fale com o Tomo</p>
+      <h1 class="section-title"${emDialogo ? ' id="contact-dialog-title"' : ''}>Contato</h1>
+      <p>Envie uma pergunta ou sugestão. Ao preparar a mensagem, o Tomo abre seu aplicativo de e-mail para você revisar e enviar.</p>
+    </header>
+    <form class="contact-form" data-form="contato">
+      <label for="contact-name">Nome</label>
+      <input id="contact-name" name="nome" class="form-input" required maxlength="80" autocomplete="name">
+      <label for="contact-email">Seu e-mail</label>
+      <input id="contact-email" name="email" class="form-input" type="email" required maxlength="254" autocomplete="email">
+      <label for="contact-subject">Assunto</label>
+      <input id="contact-subject" name="assunto" class="form-input" required maxlength="120">
+      <label for="contact-message">Mensagem</label>
+      <textarea id="contact-message" name="mensagem" class="form-textarea" required maxlength="3000" rows="6"></textarea>
+      <p class="contact-delivery-note">Destino: ${EMAIL_CONTATO}. O Tomo não envia nem armazena a mensagem; ela só será enviada quando você confirmar no aplicativo de e-mail.</p>
+      <p class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></p>
+      <button type="submit" class="btn-primary">Preparar e-mail</button>
+    </form>
   </section>`;
 }
 async function notificacoes() {
@@ -274,7 +354,8 @@ async function detalhes(id) {
 function abrirDialogo(titulo,corpo,classe='') {
   fecharDialogo();
   const cabecalho = classe ? '' : `<div class="section-header"><h2 class="section-title">${seguro(titulo)}</h2>${botao('fechar-dialogo','Fechar')}</div>`;
-  sobreposicao.insertAdjacentHTML('beforeend',`<dialog class="book-details-dialog tomo-dialog ${seguro(classe)}">${cabecalho}${corpo}</dialog>`);
+  const rotuloAcessivel = classe === 'contact-dialog' ? ' aria-labelledby="contact-dialog-title"' : '';
+  sobreposicao.insertAdjacentHTML('beforeend',`<dialog class="book-details-dialog tomo-dialog ${seguro(classe)}"${rotuloAcessivel}>${cabecalho}${corpo}</dialog>`);
   sobreposicao.querySelector('dialog').showModal();
 }
 function fecharDialogo() {
@@ -317,7 +398,7 @@ function animarRolagem() {
   observador=new IntersectionObserver(itens=>itens.forEach(item=>{ item.target.dataset.scrollVisible=String(item.isIntersecting); }),{threshold:.12});
   raiz.querySelectorAll('.home-intro,.featured-cover,.reading-details,.reading-empty,.home-shelf,.library-grid article').forEach(el=>observador.observe(el));
 }
-const telas={inicio,biblioteca,livros:meusLivros,perfil,pesquisa,notificacoes,admin,lixeira,editor,leitor,autor:()=>perfil(estado.autor)};
+const telas={inicio,biblioteca,livros:meusLivros,perfil,pesquisa,notificacoes,admin,lixeira,editor,leitor,autor:()=>perfil(estado.autor),acessibilidade,contato};
 async function mostrar(nome, interno=false) {
   if (!estado.usuario) return telaLogin();
   if (estado.usuario.status!=='aprovado') {
@@ -340,6 +421,7 @@ async function mostrar(nome, interno=false) {
 async function buscar(termo) {
   const limpo=termo.trim();
   estado.tela='pesquisa';
+  estado.abaPesquisa='livros';
   const atual=++versao;
   const html=await pesquisa(limpo);
   if (limpo) await dados.adicionarBuscaRecente(limpo,'livro');
@@ -349,6 +431,44 @@ const acoes={
   tela: id=>mostrar(id),
   estante:async()=>{await mostrar('inicio');const alvo=raiz.querySelector('#minha-estante');alvo?.scrollIntoView({behavior:reduzido.matches?'auto':'smooth'});alvo?.focus({preventScroll:true});},
   tema:(_,btn)=>mudarTema(btn),
+  'tamanho-fonte': id=>{
+    if(!tamanhosFonte.includes(id))throw Error('Escolha um tamanho de texto válido.');
+    estado.tamanhoFonte=id;
+    localStorage.setItem('tomo_tamanho_fonte',id);
+    aplicarTamanhoFonte();
+    raiz.querySelectorAll('[data-acao="tamanho-fonte"]').forEach(opcao=>opcao.setAttribute('aria-pressed',String(opcao.dataset.id===id)));
+    const status=raiz.querySelector('#accessibility-font-status');
+    const rotulos={padrao:'Padrão',grande:'Grande','extra-grande':'Extra grande'};
+    if(status)status.textContent=`Tamanho atual: ${rotulos[id]}.`;
+  },
+  'abrir-contato':()=>abrirDialogo('Contato', contato(true), 'contact-dialog'),
+  carrossel: id=>{
+    const slides=[...raiz.querySelectorAll('[data-carousel-slide]')];
+    if(!slides.length)return;
+    const atual=Number(estado.indiceCarrossel)||0;
+    const indice=id==='anterior'?(atual-1+slides.length)%slides.length:
+      id==='proximo'?(atual+1)%slides.length:Number(id);
+    if(!Number.isInteger(indice)||indice<0||indice>=slides.length)throw Error('Slide do carrossel inválido.');
+    estado.indiceCarrossel=indice;
+    slides.forEach((slide,i)=>{slide.hidden=i!==indice;});
+    raiz.querySelectorAll('[data-acao="carrossel"][data-slide]').forEach(botaoSlide=>{
+      botaoSlide.setAttribute('aria-pressed',String(Number(botaoSlide.dataset.slide)===indice));
+    });
+    const status=raiz.querySelector('[data-carousel-status]');
+    if(status)status.textContent=`${indice+1} de ${slides.length}`;
+  },
+  'aba-pesquisa': id=>{
+    if(!['livros','autores'].includes(id))throw Error('Aba de pesquisa inválida.');
+    raiz.querySelectorAll('[role="tab"][data-acao="aba-pesquisa"]').forEach(aba=>{
+      const ativa=aba.dataset.id===id;
+      aba.setAttribute('aria-selected',String(ativa));
+      aba.tabIndex=ativa?0:-1;
+    });
+    raiz.querySelectorAll('[role="tabpanel"][id^="painel-"]').forEach(painel=>{
+      painel.hidden=painel.id!==`painel-${id}`;
+    });
+    estado.abaPesquisa=id;
+  },
   'menu-conta':(_,btn)=>{
     const menu=btn.parentElement.querySelector('.profile-menu-options');
     const aberto=menu.hidden;
@@ -434,6 +554,16 @@ document.addEventListener('click',e=>{
   botaoMenu?.setAttribute('aria-label','Abrir menu da conta');
 });
 document.addEventListener('keydown',e=>{
+  const aba=e.target.closest?.('[role="tab"][data-acao="aba-pesquisa"]');
+  if(aba&&['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
+    const abas=[...raiz.querySelectorAll('[role="tab"][data-acao="aba-pesquisa"]')];
+    const atual=abas.indexOf(aba);
+    const proxima=e.key==='Home'?0:e.key==='End'?abas.length-1:(atual+(e.key==='ArrowRight'?1:-1)+abas.length)%abas.length;
+    e.preventDefault();
+    abas[proxima]?.focus();
+    abas[proxima]?.click();
+    return;
+  }
   if(e.key!=='Escape')return;
   const menu=raiz.querySelector('.profile-menu-options');
   if(!menu||menu.hidden)return;
@@ -505,6 +635,19 @@ document.addEventListener('submit',async e=>{
       }
     }
     else if(form.dataset.form==='pesquisa') await buscar(f.get('termo'));
+    else if(form.dataset.form==='contato'){
+      const nome=String(f.get('nome')).trim();
+      const email=String(f.get('email')).trim();
+      const assunto=String(f.get('assunto')).trim();
+      const mensagem=String(f.get('mensagem')).trim();
+      const corpo=`Nome: ${nome}\nE-mail: ${email}\n\n${mensagem}`;
+      const status=form.querySelector('#contact-status');
+      if(status){
+        status.hidden=false;
+        status.textContent=`Seu aplicativo de e-mail foi solicitado. Revise e envie a mensagem para ${EMAIL_CONTATO}; o Tomo não a envia automaticamente.`;
+      }
+      window.location.href=`mailto:${EMAIL_CONTATO}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    }
     else if(form.dataset.form==='perfil'){
       if(estado.fotoPerfilLendo)throw Error('Aguarde a imagem terminar de carregar.');
       const foto_url=estado.fotoPerfilRemovida?'':estado.fotoPerfilUpload ?? estado.usuario.foto_url ?? '';
@@ -550,4 +693,5 @@ window.addEventListener('beforeunload',e=>{if(estado.edicao?.alterado){e.prevent
 setInterval(()=>{if(estado.tela==='editor' && estado.edicao?.alterado)void salvarEditor().catch(e=>erro(e.message));},30000);
 setInterval(()=>{if(estado.usuario?.status==='aprovado')void dados.registrarSinalSessao().catch(()=>{});},60000);
 aplicarTema();
+aplicarTamanhoFonte();
 dados.obterPerfilAtual().then(usuario=>{estado.usuario=usuario;return usuario ? mostrar('inicio') : telaLogin(true);}).catch(e=>{telaLogin();erro(e.message);});

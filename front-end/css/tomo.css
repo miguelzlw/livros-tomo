@@ -957,6 +957,66 @@ button, input, textarea, select {
 [data-tema='claro'] .book-cover { background: #ecdbc6; }
 [data-tema='claro'] .notification-unread { background: #bd65230c; }
 @media (max-width: 600px) { .editor-topbar .site-theme-toggle { width: 36px; min-width: 36px; } }
+}
+
+.skip-link {
+position: absolute;
+z-index: 100;
+top: 8px;
+left: 8px;
+padding: 10px 14px;
+transform: translateY(-160%);
+border-radius: var(--radius-sm);
+background: var(--bg-primary);
+color: var(--text-main);
+}
+.skip-link:focus { transform: translateY(0); }
+.tomo-footer {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
+padding: 18px 24px;
+border-top: 1px solid var(--border-subtle);
+color: var(--text-muted);
+font-size: .85rem;
+}
+.tomo-footer nav { display: flex; flex-wrap: wrap; gap: 14px; }
+.footer-link { min-height: 44px; padding: 8px 4px; border: 0; background: transparent; color: var(--accent-amber); cursor: pointer; }
+.footer-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.app-container.reader-view > .tomo-footer { display: none; }
+.accessibility-page, .contact-page { width: min(100%, 820px); margin: 0 auto; }
+.accessibility-heading, .contact-heading { margin-bottom: 28px; }
+.accessibility-heading .section-title, .contact-heading .section-title { font-family: var(--font-editorial); font-size: clamp(2.2rem, 5vw, 3.3rem); font-weight: 400; }
+.accessibility-heading > p:last-child, .contact-heading > p:last-child { max-width: 65ch; margin-top: 12px; color: var(--text-muted); line-height: 1.7; }
+.accessibility-card { margin-bottom: 20px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--border-card); border-radius: var(--radius-lg); background: var(--bg-surface); }
+.accessibility-card h2 { margin: 0 0 8px; font-family: var(--font-editorial); font-size: 1.5rem; font-weight: 400; }
+.accessibility-card > p { margin-bottom: 16px; color: var(--text-muted); }
+.accessibility-size-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.accessibility-size-options button[aria-pressed='true'] { border-color: var(--border-focus); color: var(--text-main); box-shadow: 0 0 0 2px var(--accent-gold-glow); }
+.accessibility-status { margin-top: 14px; font-size: .9rem; }
+.accessibility-theme-toggle { min-width: 44px; min-height: 44px; color: var(--accent-amber); }
+.accessibility-practices { display: grid; gap: 10px; margin: 18px 0 0; padding-left: 22px; color: var(--text-muted); line-height: 1.6; }
+.contact-form { display: grid; gap: 10px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--border-card); border-radius: var(--radius-lg); background: var(--bg-surface); }
+.contact-form label { margin-top: 6px; color: var(--text-main); font-weight: 500; }
+.contact-form .form-input, .contact-form .form-textarea { width: 100%; min-width: 0; padding: 12px 14px; border: 1px solid var(--border-card); border-radius: var(--radius-sm); background: var(--bg-input); color: var(--text-main); font: inherit; }
+.contact-form .form-input { min-height: 48px; }
+.contact-form .form-textarea { min-height: 150px; resize: vertical; }
+.contact-delivery-note, .contact-status { color: var(--text-muted); font-size: .9rem; line-height: 1.6; }
+.contact-form .btn-primary { min-height: 48px; margin-top: 6px; }
+.tomo-dialog.contact-dialog { width: min(860px, calc(100vw - 32px)); max-height: min(92dvh, 960px); overflow-y: auto; }
+.contact-close { display: block; min-height: 44px; margin: 0 0 8px auto; }
+.search-tabs { display: flex; gap: 8px; margin: 8px 0 20px; border-bottom: 1px solid var(--border-subtle); }
+.search-tabs [role='tab'] { min-height: 46px; padding: 10px 14px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--text-muted); font: inherit; cursor: pointer; }
+.search-tabs [role='tab'][aria-selected='true'] { border-bottom-color: var(--accent-amber); color: var(--text-main); }
+.search-tabs [role='tab']:focus-visible, .skip-link:focus-visible, .footer-link:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+.search-tabpanel[hidden] { display: none; }
+.search-tabpanel h2 { margin-bottom: 14px; font-family: var(--font-editorial); font-size: 1.45rem; font-weight: 400; }
+@media (max-width: 600px) {
+.tomo-footer { align-items: flex-start; flex-direction: column; padding: 16px; }
+.tomo-footer nav { gap: 18px; }
+.search-tabs { gap: 4px; }
+.search-tabs [role='tab'] { padding-inline: 10px; font-size: .9rem; } }
 [data-tema='claro'] .own-profile-avatar { background: #ecd8c2; color: #6b452e; }
 /* Header icons keep full click targets without visible boxes. */
 .top-header .site-theme-toggle,

@@ -165,3 +165,19 @@
   max-width: var(--largura-cartao);
 }
 .auth-password-toggle { font-size: .7rem; }
+.auth-accessibility { margin: -10px 0 14px; color: var(--auth-muted); font-size: .8rem; }
+.auth-accessibility summary { display: flex; align-items: center; min-height: 42px; cursor: pointer; }
+.auth-font-options { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; }
+.auth-font-options button, .auth-contact button { min-height: 40px; padding: 8px 10px; border: 1px solid #a76c4640; border-radius: 6px; background: transparent; color: #873f22; font: inherit; cursor: pointer; }
+.auth-font-options button[aria-pressed='true'] { border-color: var(--auth-orange); background: #c84c2114; color: var(--auth-ink); }
+.auth-contact { margin: 8px 0 0; text-align: center; }
+.auth-contact button { border-color: transparent; color: #9f3818; text-decoration: underline; text-underline-offset: 3px; }
+.auth-accessibility summary:focus-visible, .auth-font-options button:focus-visible, .auth-contact button:focus-visible { outline: 2px solid var(--auth-orange); outline-offset: 3px; }
+[data-tema='escuro'] .auth-font-options button, [data-tema='escuro'] .auth-contact button { border-color: #b7926e55; color: #f2ad75; }
+[data-tema='escuro'] .auth-font-options button[aria-pressed='true'] { border-color: #f2ad75; background: #e7904b22; color: var(--auth-ink); }
+[data-tema='escuro'] .auth-contact button { border-color: transparent; }
+@media (max-width: 640px) {
+  .auth-accessibility { margin-bottom: 10px; }
+  .auth-font-options { gap: 4px; }
+  .auth-font-options button { padding-inline: 8px; }
+}

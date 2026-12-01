@@ -84,3 +84,6 @@
   --auth-orange: #e7904b;
   --login-botao-hover: #f0a567;
 }
+
+:root[data-tamanho-fonte='grande'] { font-size: 112.5%; }
+:root[data-tamanho-fonte='extra-grande'] { font-size: 125%; }

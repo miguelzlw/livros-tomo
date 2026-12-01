@@ -11,9 +11,13 @@ Esta versão usa uma aplicação web em JavaScript sem framework, um servidor No
 - Criação e edição de livros, com rascunhos, publicação, capa, fundo de leitura e páginas de até 1.500 caracteres.
 - Visibilidade por livro: **Só eu**, **Amigos** (seguir mútuo) ou **Todos aprovados**.
 - Bibliotecas, pesquisa de livros e autores, notificações, seguidores e uma estante para livros salvos.
+- Pesquisa com abas de resultados para livros e autores.
 - Leitor com navegação entre páginas e salvamento do progresso para continuar depois.
 - Lixeira para restaurar livros removidos ou excluí-los definitivamente.
-- Tema claro/escuro e mascote ilustrado. A página `front-end/macaco-3d.html` abre uma demonstração separada do modelo 3D.
+- Carrossel manual com cartões explicativos e imagens; inclui controles acessíveis e não avança sozinho.
+- Tema claro/escuro, opções de texto maior, atalho para pular ao conteúdo e foco de teclado destacado.
+- Formulário de contato que prepara um e-mail para revisão e envio no aplicativo de e-mail do visitante.
+- Rodapé com atalhos para contato e acessibilidade, além do mascote ilustrado. A página `front-end/macaco-3d.html` abre uma demonstração separada do modelo 3D.
 - Acesso administrativo para aprovar ou recusar contas pendentes.
 
 ## Tecnologias
@@ -89,6 +93,7 @@ O comando aprova a conta e concede o papel de administrador. Use-o somente para 
 | `servidor/instalar-banco.js` | Instalação controlada do esquema. |
 | `servidor/aprovar-admin.js` | Promoção de uma conta cadastrada a administrador. |
 | `esquema.sql` | Tabelas, funções, gatilhos, regras de acesso e políticas RLS. |
+| `entrega/guia-relatorio-projeto-final.docx` | Guia de evidências com análise de contraste e lacuna reservada para a redação original sem IA da Parte C1. |
 
 O front-end envia as operações como pedidos JSON `POST` à mesma origem. Ao adicionar uma operação, mantenha o nome correspondente em `front-end/conexao/postgresql-dados.js` e `servidor/operacoes.js`.
 
@@ -105,6 +110,8 @@ As permissões também são aplicadas no banco por Row Level Security (RLS), nã
 
 As senhas são armazenadas como hashes derivados com salt. O navegador recebe um cookie `HttpOnly`; o banco guarda o hash do token de sessão.
 
+As opções de tamanho do texto ficam no armazenamento local do navegador. O formulário de contato usa o aplicativo de e-mail padrão e não salva nem envia mensagens pelo servidor.
+
 ## Limites desta execução
 
-Esta configuração foi preparada para desenvolvimento local: o servidor escuta em `127.0.0.1` e o exemplo usa HTTP local. Ela não configura hospedagem pública, HTTPS, envio de e-mail nem recuperação de senha. A opção de recuperação exibida na entrada informa que esse serviço não está configurado.
+Esta configuração foi preparada para desenvolvimento local: o servidor escuta em `127.0.0.1` e o exemplo usa HTTP local. Ela não configura hospedagem pública, HTTPS, envio de e-mail pelo servidor nem recuperação de senha. O formulário de contato apenas abre um rascunho no aplicativo de e-mail; a opção de recuperação exibida na entrada informa que esse serviço não está configurado.

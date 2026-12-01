@@ -16,12 +16,21 @@ const LOGIN = {
 function telaLogin(abrir = false) {
   const cadastro = estado.cadastro;
   raiz.innerHTML = `<div class="auth-shell" data-tema="${estado.tema}" data-abertura="false" data-mascote="${LOGIN.mostrarMacaco}">
+    <a class="skip-link" href="#auth-main">Pular para o conteúdo</a>
     <div id="login-screen" class="auth-screen">${LOGIN.mostrarBotaoTema ? botaoTema('auth-theme-toggle') : ''}
-      <main class="auth-main">
+      <main class="auth-main" id="auth-main" tabindex="-1">
         ${LOGIN.mostrarMacaco ? `<div class="auth-illustration" aria-hidden="true">${mascoteLogin()}</div>` : ''}
         <section class="auth-form-content" aria-labelledby="auth-title">
           <span class="auth-brand">${marca('auth-brand-word')}</span>
           <h1 id="auth-title">${seguro(cadastro ? LOGIN.tituloCadastro : LOGIN.tituloEntrada)}</h1>
+          <details class="auth-accessibility">
+            <summary>Preferências de acessibilidade</summary>
+            <div class="auth-font-options" role="group" aria-label="Tamanho do texto">
+              <button type="button" data-acao="tamanho-fonte" data-id="padrao" aria-pressed="${estado.tamanhoFonte === 'padrao'}">Padrão</button>
+              <button type="button" data-acao="tamanho-fonte" data-id="grande" aria-pressed="${estado.tamanhoFonte === 'grande'}">Grande</button>
+              <button type="button" data-acao="tamanho-fonte" data-id="extra-grande" aria-pressed="${estado.tamanhoFonte === 'extra-grande'}">Extra grande</button>
+            </div>
+          </details>
           <form class="auth-form" data-form="auth">
             ${cadastro ? '<label class="auth-field">Nome de usuário<input name="usuario" autocomplete="username" required placeholder="Seu nome no Tomo"></label>' : ''}
             <label class="auth-field">${cadastro ? 'E-mail' : 'E-mail ou nome de usuário'}<input name="email" type="${cadastro ? 'email' : 'text'}" autocomplete="${cadastro ? 'email' : 'username'}" required placeholder="${cadastro ? 'voce@exemplo.com' : 'Seu e-mail ou usuário'}"></label>
@@ -31,6 +40,7 @@ function telaLogin(abrir = false) {
             <button type="submit" class="auth-submit">${cadastro ? 'Criar conta' : 'Entrar'} <span aria-hidden="true">→</span></button>
           </form>
           <p class="auth-switch">${cadastro ? 'Já tem uma conta?' : 'Ainda não tem conta?'} ${botao('alternar-auth',cadastro ? 'Entrar' : 'Criar conta')}</p>
+          <p class="auth-contact"><button type="button" data-acao="abrir-contato">Contato</button></p>
         </section>
       </main>
     </div>

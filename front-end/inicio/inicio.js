@@ -13,6 +13,27 @@ const INICIO = {
   mostrarOutrasLeituras: true, // Use false para ocultar essa seção.
 };
 
+const CARTOES_DESTAQUE = [
+  {
+    imagem: 'personagem/macaco-recorte.webp',
+    alt: 'Mascote ilustrado do Tomo entre livros',
+    titulo: 'Escreva no seu ritmo',
+    texto: 'Guarde ideias em rascunhos e organize cada história em páginas.',
+  },
+  {
+    imagem: 'personagem/folha-orbita.webp',
+    alt: 'Ilustração de uma folha de livro em movimento',
+    titulo: 'Leia do seu jeito',
+    texto: 'Retome de onde parou e escolha um tema confortável para a leitura.',
+  },
+  {
+    imagem: 'personagem/papel-orbita.webp',
+    alt: 'Ilustração de uma página de papel em movimento',
+    titulo: 'Compartilhe com cuidado',
+    texto: 'Defina se cada livro é privado, para amigos ou para todos os usuários aprovados.',
+  },
+];
+
 async function inicio() {
   // As duas listas são carregadas juntas: progresso para retomar e livros salvos.
   const [leituras, salvos] = await Promise.all([
@@ -57,6 +78,30 @@ async function inicio() {
           </div>
         </section>
       ` : ''}
+
+      <section class="home-feature-carousel" aria-label="Conheça o Tomo" aria-roledescription="carrossel">
+        <div class="section-header">
+          <h2 class="section-title">Um espaço para suas histórias</h2>
+        </div>
+        <div class="feature-carousel-frame">
+          <button type="button" class="feature-carousel-arrow" data-acao="carrossel" data-id="anterior" aria-label="Mostrar cartão anterior">‹</button>
+          <div class="feature-carousel-slides" aria-live="polite">
+            ${CARTOES_DESTAQUE.map((cartao, indice) => `<article class="feature-carousel-slide" data-carousel-slide ${indice === (estado.indiceCarrossel || 0) ? '' : 'hidden'}>
+              <img src="${cartao.imagem}" alt="${cartao.alt}" loading="lazy">
+              <div class="feature-carousel-copy">
+                <p class="reading-eyebrow">Recurso ${indice + 1} de ${CARTOES_DESTAQUE.length}</p>
+                <h3>${cartao.titulo}</h3>
+                <p>${cartao.texto}</p>
+              </div>
+            </article>`).join('')}
+          </div>
+          <button type="button" class="feature-carousel-arrow" data-acao="carrossel" data-id="proximo" aria-label="Mostrar próximo cartão">›</button>
+        </div>
+        <div class="feature-carousel-pagination" role="group" aria-label="Escolher cartão do carrossel">
+          ${CARTOES_DESTAQUE.map((cartao, indice) => `<button type="button" data-acao="carrossel" data-id="${indice}" data-slide="${indice}" aria-label="Mostrar cartão ${indice + 1}: ${cartao.titulo}" aria-pressed="${indice === (estado.indiceCarrossel || 0)}"></button>`).join('')}
+        </div>
+        <p class="feature-carousel-status" data-carousel-status aria-live="polite">${Math.min((estado.indiceCarrossel || 0) + 1, CARTOES_DESTAQUE.length)} de ${CARTOES_DESTAQUE.length}</p>
+      </section>
 
       <section class="home-shelf" id="minha-estante" tabindex="-1">
         <div class="section-header"><h2 class="section-title">${seguro(INICIO.tituloEstante)}</h2></div>

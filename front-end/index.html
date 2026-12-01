@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- COLINHA: este SVG é o ícone da aba. Em stroke, %23 equivale a # e d97706 é a cor. -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d97706' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z'/><path d='M6 6h10'/><path d='M6 10h10'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- COLINHA: altere o texto de title para mudar o nome que aparece na aba. -->
+    <title>Tomo</title>
+    <meta name="description" content="Um cantinho privado onde cada usuário escreve livros, escolhe quem pode lê-los, segue amigos e acompanha publicações." />
+    <!-- COLINHA: aqui o navegador busca as fontes. A escolha da fonte de cada elemento fica no CSS. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tema/cores-do-site.css">
+    <link rel="stylesheet" href="css/tomo.css">
+    <link rel="stylesheet" href="inicio/inicio.css">
+    <link rel="stylesheet" href="login/login.css">
+    <link rel="stylesheet" href="login/animacao-entrada.css">
+    <link rel="stylesheet" href="personagem/macaco.css">
+  </head>
+  <body>
+    <!-- A interface é montada dentro de root por js/tomo.js.
+         A ordem dos scripts importa: conexão, tema/mascote, telas e controlador. -->
+    <div id="root"></div>
+    <div id="sobreposicao"></div>
+    <noscript>Ative o JavaScript para abrir o Tomo.</noscript>
+    <script src="conexao/postgresql-dados.js" defer></script>
+    <script src="tema/tema.js" defer></script>
+    <script src="personagem/macaco.js" defer></script>
+    <script src="login/animacao-entrada.js" defer></script>
+    <script src="login/login.js" defer></script>
+    <script src="inicio/inicio.js" defer></script>
+    <script src="js/tomo.js" defer></script>
+  </body>
+</html>

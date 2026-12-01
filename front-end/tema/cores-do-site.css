@@ -1,0 +1,86 @@
+/*
+ * COLINHA TEMA — ponto central das cores e da tipografia.
+ * Para recolorir o site, mude os tokens do tema escuro e repita os equivalentes
+ * dentro de :root[data-tema='claro']. As páginas usam var(--nome-do-token).
+ * Cores do login ficam nos dois blocos .auth-shell, separados do restante.
+ */
+
+/* Tema escuro padrão: superfícies, texto, destaques, bordas, cantos e sombras. */
+:root {
+  --reader-bg: #24201b; --reader-text: #f1e6d4; --reader-muted: #b9ab98;
+  --header-bg: #111112eb; --nav-bg: #111112f7;
+  --inicio-fundo: transparent; /* Fundo só da tela inicial. */
+  --bg-primary: #111112;
+  --bg-surface: #181819;
+  --bg-card: #222221;
+  --bg-card-hover: #2c2b28;
+  --bg-input: #151515;
+  
+  --text-main: #f0ece3;
+  --text-muted: #b4b0a8;
+  --text-faint: #8b8881;
+
+  --accent-gold: #e79d34;
+  --accent-gold-hover: #d28a28;
+  --accent-gold-glow: rgba(231, 157, 52, 0.18);
+  --accent-amber: #efaa42;
+  --accent-crimson: #ef4444;
+  --accent-success: #10b981;
+  --accent-info: #3b82f6;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-card: rgba(255, 255, 255, 0.12);
+  --border-focus: #e79d34;
+
+  /* Interface/botões, títulos editoriais/leitura e trechos técnicos, nessa ordem. */
+  --font-ui: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.6);
+
+  --transition-fast: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tema claro: sobrescreva aqui os mesmos tokens para manter as telas consistentes.
+   --reader-* colore apenas a página de leitura; --inicio-fundo só o painel inicial. */
+:root[data-tema='claro'] {
+  --bg-primary: #ffe4d2; --bg-surface: #ffede1; --bg-card: #f7dbc9; --bg-card-hover: #f0ceb8; --bg-input: #fff6ef;
+  --text-main: #38291f; --text-muted: #745f4e; --text-faint: #816a57;
+  --accent-gold: #a94921; --accent-gold-hover: #923b18; --accent-gold-glow: #b8562520; --accent-amber: #a94921;
+  --accent-crimson: #b9382e; --accent-success: #267446; --accent-info: #225d9d;
+  --border-subtle: #8c573420; --border-card: #8c573435; --border-focus: #ac4d25;
+  --shadow-sm: 0 2px 4px #6335130d; --shadow-md: 0 4px 14px #63351317; --shadow-lg: 0 10px 30px #63351324;
+  --header-bg: #ffe4d2ed; --nav-bg: #ffe4d2f7;
+  --reader-bg: #ffede1; --reader-text: #38291f; --reader-muted: #745f4e;
+}
+
+/* Login claro: altere separadamente fundo, cartão, campo, texto e botão. */
+.auth-shell {
+  --login-fundo: #ffe4d2;
+  --login-cartao: #fff9ef63;
+  --login-campo: #fffdf6cc;
+  --auth-ink: #3c291f;
+  --auth-muted: #795d4d;
+  --auth-orange: #c84c21;
+  --login-botao-hover: #b7411b;
+}
+
+/* Login escuro: mantenha os pares de tokens acima para a troca não quebrar contraste. */
+.auth-shell[data-tema='escuro'] {
+  --login-fundo: #191614;
+  --login-cartao: #2c2521b8;
+  --login-campo: #171412c9;
+  --auth-ink: #f4e6d5;
+  --auth-muted: #b9a28e;
+  --auth-orange: #e7904b;
+  --login-botao-hover: #f0a567;
+}

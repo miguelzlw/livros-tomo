@@ -1,0 +1,167 @@
+/* EDITE AQUI: posição, ordem e tamanho do login. As cores ficam em tema/cores-do-site.css. */
+.auth-shell {
+  /* Para trocar formulário e macaco de lado no computador, inverta 1 e 2. */
+  --coluna-formulario: 1;
+  --coluna-macaco: 2;
+
+  --largura-cartao: 430px; /* Largura máxima do formulário. */
+  --tema-topo: 16px;      /* Distância do ícone de tema até o topo. */
+  --tema-esquerda: auto;  /* Para mover à esquerda, use 20px aqui e auto na linha de baixo. */
+  --tema-direita: 20px;
+  --ordem-macaco-celular: -1; /* -1 acima do formulário, 1 abaixo. */
+}
+
+#login-screen {
+  opacity: 0;
+  height: 100vh;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  visibility: hidden;
+  position: relative;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Login: papel translúcido e mascote ilustrado, inspirado na referência aprovada. */
+.auth-shell { min-height: 100svh; overflow-x: clip; background: var(--login-fundo); color: var(--auth-ink); }
+#login-screen.auth-screen { display: grid; place-items: center; opacity: 1; visibility: visible; height: auto; min-height: 100svh; max-height: none; width: 100%; overflow: visible; background: transparent; padding: 32px; }
+.auth-main { display: grid; grid-template-columns: minmax(340px, .85fr) minmax(0, 1.3fr); gap: clamp(24px, 4vw, 64px); align-items: center; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0; }
+.auth-form-content { grid-column: var(--coluna-formulario); grid-row: 1; width: 100%; max-width: var(--largura-cartao); min-height: 600px; padding: 36px 32px; border: 1px solid #fffaf0c9; border-radius: 22px; background: var(--login-cartao); box-shadow: 0 18px 60px #9b4c2020, inset 0 0 0 4px #fff5e52b; backdrop-filter: blur(16px); }
+.auth-brand { display: inline-flex; align-items: center; height: 34px; margin-bottom: 14px; }
+.auth-brand .brand-logo { color: var(--auth-ink); font-size: 1.65rem; }
+.auth-brand .brand-logo > span { color: var(--auth-orange); }
+.auth-form-content h1 { margin: 0 0 28px; color: var(--auth-ink); font-family: var(--font-editorial); font-size: 2.65rem; font-weight: 400; line-height: 1.1; letter-spacing: -.03em; }
+.auth-form { display: flex; flex-direction: column; gap: 17px; }
+.auth-field { display: flex; flex-direction: column; gap: 7px; }
+.auth-field label { font-size: .82rem; font-weight: 500; color: #5c4030; }
+.auth-field input { display: block; width: 100%; min-width: 0; min-height: 48px; padding: 12px 14px; border: 1px solid #a76c462e; border-radius: 7px; color: var(--auth-ink); background: var(--login-campo); font-size: .92rem; transition: border-color 160ms ease-out; }
+.auth-field input::placeholder { color: #8c7566; opacity: 1; }
+.auth-field input:focus { border-color: var(--auth-orange); outline: 2px solid #c84c2126; outline-offset: 2px; }
+.auth-password-wrap { position: relative; }
+.auth-password-wrap input { padding-right: 46px; }
+.auth-password-toggle { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--auth-muted); cursor: pointer; }
+.auth-recovery { align-self: flex-end; min-height: 30px; margin-top: -9px; padding: 4px 0; background: transparent; border: 0; color: #873f22; font-size: .78rem; cursor: pointer; }
+.auth-submit { display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; min-height: 48px; padding: 12px 18px; background: var(--auth-orange); border: 1px solid #ae3c18; border-radius: 7px; box-shadow: inset 0 1px #ffffff40, 0 4px 12px #b6421d1c; color: #fffaf0; font-size: .93rem; font-weight: 600; cursor: pointer; transition: background 160ms ease-out; }
+.auth-submit:hover { background: var(--login-botao-hover); }
+.auth-submit:disabled, .auth-field input:disabled { opacity: .65; cursor: wait; }
+.auth-switch { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin: 24px 0 0; color: var(--auth-muted); font-size: .79rem; }
+.auth-switch button { padding: 8px 4px; min-height: 40px; border: 0; background: transparent; color: #9f3818; font: inherit; font-weight: 600; cursor: pointer; }
+.auth-message { display: flex; gap: 8px; margin: 0; padding: 12px; border: 1px solid #9a572a33; border-radius: 6px; background: #fff7e7b3; color: #65412e; font-size: .8rem; line-height: 1.5; }
+.auth-message svg { flex-shrink: 0; }
+.auth-message-error { color: #972c1d; border-color: #bd412a40; }
+.auth-recovery:focus-visible, .auth-submit:focus-visible, .auth-switch button:focus-visible, .auth-password-toggle:focus-visible { outline: 2px solid var(--auth-orange); outline-offset: 3px; }
+.auth-illustration { display: flex; grid-column: var(--coluna-macaco); grid-row: 1; align-items: center; justify-content: center; min-width: 0; width: 100%; }
+.auth-mascot { display: block; width: 118%; max-width: none; height: auto; flex-shrink: 0; mask-image: radial-gradient(ellipse 70% 69% at center, #000 60%, transparent 100%); }
+@media (max-width: 960px) {
+  #login-screen.auth-screen { padding: 24px; }
+  .auth-main { grid-template-columns: minmax(300px, 1fr) minmax(0, .9fr); gap: 16px; }
+  .auth-form-content { padding: 30px 24px; }
+  .auth-mascot { width: 130%; }
+}
+@media (max-width: 640px) {
+  #login-screen.auth-screen { padding: 20px 16px; }
+  .auth-main { display: block; max-width: 400px; }
+  .auth-form-content { min-height: 580px; padding: 28px 24px; }
+  .auth-form-content h1 { font-size: 2.4rem; }
+  .auth-illustration { display: none; }
+}
+@media (max-height: 650px) {
+  #login-screen.auth-screen { padding-block: 16px; }
+  .auth-form-content { min-height: 530px; padding-block: 18px; }
+  .auth-form-content h1 { font-size: 2.2rem; margin-bottom: 20px; }
+  .auth-brand { margin-bottom: 10px; }
+  .auth-form { gap: 12px; }
+  .auth-switch { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .auth-field input, .auth-submit { transition: none; } }
+
+@media (max-width: 640px) and (min-height: 760px) {
+  .auth-main { display: flex; flex-direction: column; gap: 0; }
+  .auth-illustration { display: flex; order: -1; width: 170px; height: 116px; margin-bottom: 8px; }
+  .auth-mascot { width: 100%; }
+}
+/* Temas do login e escala compacta para caber na área útil da janela. */
+.auth-shell { position: relative; }
+.auth-theme-toggle { position: absolute; z-index: 30; left: var(--tema-esquerda); right: var(--tema-direita); top: var(--tema-topo); display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 10px; border: 0; background: transparent; color: #65412e; cursor: pointer; }
+.auth-theme-toggle:focus-visible { outline: 2px solid var(--auth-orange); outline-offset: 3px; }
+#login-screen.auth-screen { padding: 20px 32px; }
+/* COLINHA LOGIN: este bloco ajusta largura geral, tamanho do cartão e título. Confira as regras de largura e altura mais abaixo. */
+.auth-main { max-width: 1080px; }
+.auth-form-content { min-height: 540px; padding: 26px 28px; }
+.auth-brand { margin-bottom: 8px; }
+.auth-form-content h1 { font-size: 2.35rem; margin-bottom: 22px; }
+.auth-form { gap: 13px; }
+.auth-switch { margin-top: 18px; }
+.auth-illustration { height: 520px; }
+.auth-mascot { width: auto; max-width: 116%; max-height: 100%; object-fit: contain; }
+[data-tema='escuro'] .auth-form-content { background: var(--login-cartao); border-color: #efd5b42b; box-shadow: 0 18px 60px #0003, inset 0 0 0 4px #fff5e504; }
+[data-tema='escuro'] .auth-field label { color: #d4c1af; }
+[data-tema='escuro'] .auth-field input { background: var(--login-campo); border-color: #b7926e45; }
+[data-tema='escuro'] .auth-field input::placeholder { color: #a68e7c; }
+[data-tema='escuro'] .auth-field input:focus { border-color: #e7904b; outline-color: #e7904b40; }
+[data-tema='escuro'] .auth-submit { background: var(--auth-orange); color: #25170e; border-color: #f2ad75; }
+[data-tema='escuro'] .auth-submit:hover { background: var(--login-botao-hover); }
+[data-tema='escuro'] .auth-recovery, [data-tema='escuro'] .auth-switch button { color: #f2ad75; }
+[data-tema='escuro'] .auth-theme-toggle { color: #f2d9bb; }
+[data-tema='escuro'] .auth-message { background: #372a20; color: #e3c7a8; border-color: #b98a5745; }
+[data-tema='escuro'] .auth-message-error { color: #ffb3a1; border-color: #c875585c; }
+@media (max-width: 960px) {
+  #login-screen.auth-screen { padding-inline: 24px; }
+  .auth-illustration { height: 440px; }
+  .auth-form-content { padding-inline: 24px; }
+}
+@media (max-width: 640px) {
+  #login-screen.auth-screen { padding: 16px; }
+  .auth-form-content { min-height: 530px; padding: 24px; }
+  .auth-illustration { height: 100px; }
+}
+@media (max-height: 650px) {
+  .auth-form-content { min-height: 510px; padding-block: 18px; }
+  .auth-form-content h1 { font-size: 2.15rem; margin-bottom: 18px; }
+  .auth-form { gap: 11px; }
+  .auth-switch { margin-top: 12px; }
+  .auth-illustration { height: 430px; }
+}
+/* Login no celular: mascote presente também em telas baixas. */
+@media (max-width: 640px) {
+  #login-screen.auth-screen { padding: 54px 16px 16px; align-items: center; }
+  .auth-main { display: flex; flex-direction: column; gap: 0; width: 100%; max-width: 400px; }
+  .auth-illustration { display: flex; order: var(--ordem-macaco-celular); flex: none; width: 240px; max-width: 80vw; height: clamp(130px, 23svh, 190px); margin: 0 0 8px; }
+  .auth-form-content { width: 100%; min-height: 0; padding: 22px 24px; }
+  .auth-form-content h1 { font-size: 2rem; margin-bottom: 18px; }
+  .auth-brand { margin-bottom: 6px; }
+  .auth-form { gap: 12px; }
+  .auth-field input { min-height: 44px; font-size: 16px; }
+  .auth-switch { margin-top: 16px; }
+}
+@media (max-width: 640px) and (max-height: 700px) {
+  #login-screen.auth-screen { padding-top: 48px; }
+  .auth-illustration { width: 200px; height: 120px; margin-bottom: 4px; }
+  .auth-form-content { padding: 16px 20px; }
+  .auth-form-content h1 { font-size: 1.8rem; margin-bottom: 12px; }
+  .auth-form { gap: 9px; }
+  .auth-switch { margin-top: 12px; }
+}
+@media (max-width: 640px) and (max-height: 600px) {
+  #login-screen.auth-screen { padding: 44px 12px 10px; }
+  .auth-illustration { width: 160px; height: 84px; }
+  .auth-form-content { padding: 12px 18px; }
+  .auth-brand { height: 28px; margin-bottom: 2px; }
+  .auth-form-content h1 { font-size: 1.65rem; margin-bottom: 10px; }
+  .auth-field { gap: 4px; }
+  .auth-field input { padding-block: 8px; }
+  .auth-form { gap: 8px; }
+  .auth-submit { min-height: 44px; padding-block: 9px; }
+  .auth-switch { margin-top: 8px; font-size: .8rem; }
+}
+
+
+/* O formulário fica centralizado quando mostrarMacaco está em false. */
+.auth-shell[data-mascote='false'] .auth-main {
+  display: block;
+  max-width: var(--largura-cartao);
+}
+.auth-password-toggle { font-size: .7rem; }

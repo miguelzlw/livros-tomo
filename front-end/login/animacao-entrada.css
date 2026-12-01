@@ -1,0 +1,35 @@
+/*
+ * COLINHA ANIMAÇÃO: este arquivo só estiliza a camada temporária da marca.
+ * A sequência e seus tempos ficam em animacao-entrada.js; ajuste cor e tamanho
+ * aqui. A regra de movimento reduzido respeita a preferência do sistema.
+ */
+/* O fundo usa os tokens do tema para acompanhar a paleta ativa do login. */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0a0b0e;
+  z-index: 9999;
+}
+
+.splash-logo-container {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  transform-origin: center center;
+  z-index: 10000;
+}
+
+#splash-screen.auth-opening { background: var(--bg-primary); overflow: hidden; }
+.auth-opening .splash-logo-container { color: var(--accent-gold); }
+.auth-opening .opening-omo { color: var(--text-main); }
+.auth-opening .splash-logo-container { transform-origin: center; will-change: transform, opacity; }
+.auth-opening .opening-word { font-size: clamp(3.5rem, 12vw, 4.5rem); line-height: 1; opacity: 0; }
+.opening-ring { position: absolute; left: calc(50% - 40px); top: calc(50% - 40px); width: 80px; height: 80px; border: 3px solid var(--border-card); border-top-color: var(--accent-gold); border-right-color: var(--accent-gold); border-radius: 50%; will-change: transform, opacity; }
+.opening-ring::after { content: ''; position: absolute; top: 7px; right: 5px; width: 8px; height: 8px; background: var(--accent-gold); border-radius: 50%; }
+.auth-shell[data-abertura='false'] .splash-logo-container { will-change: auto; }
+@media (prefers-reduced-motion: reduce) { #splash-screen.auth-opening { display: none; } }

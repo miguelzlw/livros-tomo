@@ -1,0 +1,63 @@
+/*
+ * COLINHA PERSONAGEM: a arte principal vem de macaco.js; este arquivo define
+ * tamanho e camadas da cena. Ajuste mascotOrbit para o trajeto, mascotTumble
+ * para o giro e os keyframes finais para piscada/virada de página.
+ */
+.auth-shell[data-abertura='true'] .mascot-stage *, .auth-shell[data-abertura='true'] .mascot-stage *::before { animation-play-state: paused; }
+/* Recortes com alfa real: nenhum fundo retangular, nos dois temas. */
+.mascot-stage { position: relative; container-type: inline-size; width: 100%; height: 100%; isolation: isolate; pointer-events: none; }
+.mascot-stage .auth-mascot { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 116%; max-width: none; height: auto; max-height: 100%; object-fit: contain; mask-image: none; }
+.mascot-orbit { position: absolute; left: 50%; top: 48%; z-index: 0; width: var(--tamanho); aspect-ratio: 1; animation: mascotOrbit var(--tempo) linear var(--atraso) infinite; transform: translate(calc(-50% + var(--repouso-x)), calc(-50% + var(--repouso-y))); }
+.mascot-orbit > img { display: block; width: 100%; height: 100%; object-fit: contain; animation: mascotTumble 8s ease-in-out var(--atraso) infinite; }
+.mascot-orbit-paper > img { animation-duration: 11s; }
+/* COLINHA PERSONAGEM: estes quadros definem o caminho das folhas e dos papéis. */
+@keyframes mascotOrbit {
+  0% { transform: translate3d(calc(-50% - 37cqw), calc(-50% + 2cqw), 0) scale(.9); z-index: 0; }
+  25% { transform: translate3d(-50%, calc(-50% - 24cqw), 0) scale(.72); z-index: 0; }
+  49.9% { z-index: 0; }
+  50% { transform: translate3d(calc(-50% + 37cqw), calc(-50% - 2cqw), 0) scale(.9); z-index: 2; }
+  75% { transform: translate3d(-50%, calc(-50% + 23cqw), 0) scale(1.05); z-index: 2; }
+  99.9% { z-index: 2; }
+  100% { transform: translate3d(calc(-50% - 37cqw), calc(-50% + 2cqw), 0) scale(.9); z-index: 0; }
+}
+@keyframes mascotTumble {
+  0%, 100% { transform: rotate(var(--giro)) rotateY(-20deg); }
+  50% { transform: rotate(calc(var(--giro) + 65deg)) rotateY(35deg); }
+}
+@media (max-width: 640px) {
+  .mascot-orbit { width: calc(var(--tamanho) * .36); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-orbit, .mascot-orbit > img { animation: none; }
+  .mascot-orbit > img { transform: rotate(var(--giro)); }
+}
+
+/* Olhar, piscada de 3 s e página de 5 s permanecem no mesmo plano do recorte. */
+/* COLINHA PERSONAGEM: width e aspect-ratio ajustam o recorte e o SVG animado juntos. */
+.mascot-character { position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%); width: min(116%, calc(100cqh * 4 / 3)); aspect-ratio: 4 / 3; }
+.mascot-stage { container-type: size; }
+.mascot-character .auth-mascot { position: static; transform: none; width: 100%; height: 100%; max-height: none; }
+.mascot-character-motion { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mascot-eye-open { transform-box: fill-box; transform-origin: center; animation: mascotBlink 3s linear infinite; }
+.mascot-eye-closed { opacity: 0; animation: mascotBlinkLine 3s linear infinite; }
+.mascot-page-turn { opacity: 0; animation: mascotTurnPage 5s ease-in-out infinite; }
+@keyframes mascotBlink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  93%, 95% { transform: scaleY(.02); }
+}
+@keyframes mascotBlinkLine {
+  0%, 91%, 98%, 100% { opacity: 0; }
+  93%, 95% { opacity: 1; }
+}
+@keyframes mascotTurnPage {
+  0%, 76% { opacity: 0; d: path('M574 333 C602 303 634 281 666 274 C638 275 602 300 574 333 Z'); }
+  79% { opacity: 1; d: path('M574 333 C602 303 634 281 666 274 C638 275 602 300 574 333 Z'); }
+  85% { opacity: 1; d: path('M574 333 C592 295 611 259 630 251 C599 252 579 289 574 333 Z'); }
+  90% { opacity: 1; d: path('M574 333 C561 289 547 259 525 252 C532 282 550 312 574 333 Z'); }
+  96% { opacity: 1; d: path('M574 333 C540 307 496 291 457 295 C492 299 540 317 574 333 Z'); }
+  100% { opacity: 0; d: path('M574 333 C540 307 496 291 457 295 C492 299 540 317 574 333 Z'); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-eye-open, .mascot-eye-closed, .mascot-page-turn { animation: none; }
+}
+

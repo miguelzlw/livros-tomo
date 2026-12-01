@@ -93,7 +93,6 @@ O comando aprova a conta e concede o papel de administrador. Use-o somente para 
 | `servidor/instalar-banco.js` | Instalação controlada do esquema. |
 | `servidor/aprovar-admin.js` | Promoção de uma conta cadastrada a administrador. |
 | `esquema.sql` | Tabelas, funções, gatilhos, regras de acesso e políticas RLS. |
-| `entrega/guia-relatorio-projeto-final.docx` | Guia de evidências com análise de contraste e lacuna reservada para a redação original sem IA da Parte C1. |
 
 O front-end envia as operações como pedidos JSON `POST` à mesma origem. Ao adicionar uma operação, mantenha o nome correspondente em `front-end/conexao/postgresql-dados.js` e `servidor/operacoes.js`.
 
